@@ -66,6 +66,13 @@ io.on("connection", (socket) => {
     io.to(roomId).emit("new-message", msg);
   });
 
+  socket.on("clear-chat", ({ roomId, user }) => {
+    if (user === "amitoj") {
+      messages[roomId] = [];
+    }
+    io.to(roomId).emit("chat-history", messages[roomId]);
+  });
+
   socket.on("disconnect", () => {
     console.log("User disconnected:", socket.id);
   });
